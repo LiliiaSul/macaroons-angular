@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import {ProductType} from "./types/product.type";
+import {FormValuesType} from "./types/formValues.type";
+import {AdvantagesType} from "./types/advantages.type";
 
 @Component({
   selector: 'app-root',
@@ -7,7 +9,7 @@ import {ProductType} from "./types/product.type";
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  public advantages = [
+  public advantages: AdvantagesType[] = [
     {
       number: '',
       title: 'Лучшие продукты',
@@ -61,7 +63,7 @@ export class AppComponent {
   public phone: string = '+375 (29) 368-98-68';
   public instagramLink: string = 'https://www.instagram.com/';
 
-  public formValues = {
+  public formValues: FormValuesType = {
     productTitle: '',
     name: '',
     phone: ''
