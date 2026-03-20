@@ -69,11 +69,7 @@
       </div>
     </div>
     <div class="advantage-items">
-      <div class="advantage" *ngFor="let advantage of advantages; let i = index;">
-        <div class="advantage-number"><span>{{i + 1}}</span></div>
-        <div class="advantage-title">{{advantage.title}}</div>
-        <div class="advantage-description">{{advantage.description}}</div>
-      </div>
+      <advantage *ngFor="let advantage of advantages; let i = index;" [advantage]="advantage" [index]="i"></advantage>
     </div>
   </div>
 </section>

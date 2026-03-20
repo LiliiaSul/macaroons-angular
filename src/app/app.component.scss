@@ -188,50 +188,6 @@
 /*    transition: all .5s;*/
 /*}*/
 
-.advantage-number {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background-color: rgb(130, 19, 40);
-  text-align: center;
-  position: relative;
-  transition: all .5s;
-}
-
-.advantage:hover .advantage-number {
-  background-color: rgb(235, 168, 177);
-}
-
-.advantage-number span {
-  font-size: 60px;
-  font-family: 'Gilroy-ExtraBold', sans-serif;
-  color: rgb(255, 255, 255);
-  line-height: 0.75;
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  transform: translateX(-50%);
-  transition: all .5s;
-}
-
-.advantage:hover .advantage-number span {
-  color: rgb(130, 19, 40);
-}
-
-.advantage-title {
-  font-size: 20px;
-  font-family: 'Gilroy-ExtraBold', sans-serif;
-  color: rgb(51, 25, 7);
-  line-height: 2.25;
-}
-
-.advantage-description {
-  font-size: 15px;
-  font-family: 'Gilroy-Medium', sans-serif;
-  color: rgb(51, 25, 7);
-  line-height: 1.333;
-}
-
 .products {
   background-color: rgb(235, 168, 177);
   padding: 120px 0;
@@ -635,19 +591,6 @@
     text-align: center;
   }
 
-  .advantage-number {
-    margin: 0 auto;
-  }
-
-  .advantages-title {
-    max-width: 475px;
-  }
-
-  .advantages-description {
-    max-width: 667px;
-    margin-bottom: 40px;
-  }
-
   .advantages-info {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -765,15 +708,6 @@
   .advantage-items {
     gap: 36px 15px;
     grid-template-columns: repeat(2, 165px);
-  }
-
-  .advantage-title {
-    font-size: 18px;
-    line-height: 2.496;
-  }
-
-  .advantage-description {
-    font-size: 13px;
   }
 
   .products {
