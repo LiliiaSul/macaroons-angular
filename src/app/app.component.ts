@@ -1,14 +1,19 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ProductType} from "./types/product.type";
 import {FormValuesType} from "./types/formValues.type";
 import {AdvantagesType} from "./types/advantages.type";
+import {ProductService} from "./services/product.service";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
+  providers: [ProductService]
 })
-export class AppComponent {
+export class AppComponent implements OnInit{
+  constructor(private productService: ProductService) {
+  }
+
   public advantages: AdvantagesType[] = [
     {
       number: '',
@@ -32,32 +37,11 @@ export class AppComponent {
     }
   ];
 
-  public products: ProductType[] = [
-    {
-      image: 'image1.png',
-      title: 'Макарун с малиной',
-      piece: '1 шт.',
-      price: '1,70 руб.'
-    },
-    {
-      image: 'image2.png',
-      title: 'Макарун с манго',
-      piece: '1 шт.',
-      price: '1,70 руб.'
-    },
-    {
-      image: 'image3.png',
-      title: 'Пирог с ванилью',
-      piece: '1 шт.',
-      price: '1,70 руб.'
-    },
-    {
-      image: 'image4.png',
-      title: 'Пирог с фисташками',
-      piece: '1 шт.',
-      price: '1,70 руб.'
-    }
-  ];
+  public products: ProductType[] = [];
+
+  ngOnInit() {
+    this.products = this.productService.getProducts();
+  }
 
   public showPresent: boolean = true;
   public phone: string = '+375 (29) 368-98-68';
