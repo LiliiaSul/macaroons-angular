@@ -12,25 +12,25 @@ export class ProductService {
         image: 'image1.png',
         title: 'Макарун с малиной',
         piece: '1 шт.',
-        price: '1,70'
+        price: 1.7
       },
       {
         image: 'image2.png',
         title: 'Макарун с манго',
         piece: '1 шт.',
-        price: '1,70'
+        price: 1.7
       },
       {
         image: 'image3.png',
         title: 'Пирог с ванилью',
         piece: '1 шт.',
-        price: '1,70'
+        price: 1.7
       },
       {
         image: 'image4.png',
         title: 'Пирог с фисташками',
         piece: '1 шт.',
-        price: '1,70'
+        price: 1.7
       }
     ];
   }

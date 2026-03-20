@@ -149,9 +149,10 @@
   </div>
 
   <div class="gift" *ngIf="showPresent">
-    <div class="gift-text">Оформите заказ<br>и получите подарок!</div>
+    <div class="gift-text">{{cartService.productSum}}</div>
     <div class="gift-image">
-      <img src="assets/images/present.png" alt="present">
+      <img src="assets/images/cart.png" alt="present">
+      <div class="product-count">{{cartService.count}}</div>
     </div>
   </div>
 

@@ -3,6 +3,7 @@ import {ProductType} from "./types/product.type";
 import {FormValuesType} from "./types/formValues.type";
 import {AdvantagesType} from "./types/advantages.type";
 import {ProductService} from "./services/product.service";
+import {CartService} from "./services/cart.service";
 
 @Component({
   selector: 'app-root',
@@ -11,7 +12,7 @@ import {ProductService} from "./services/product.service";
   providers: [ProductService]
 })
 export class AppComponent implements OnInit{
-  constructor(private productService: ProductService) {
+  constructor(private productService: ProductService, public cartService: CartService) {
   }
 
   public advantages: AdvantagesType[] = [
@@ -60,5 +61,7 @@ export class AppComponent implements OnInit{
   public addToCart(product: ProductType, target: HTMLElement): void {
     this.scrollTo(target);
     this.formValues.productTitle = product.title.toUpperCase();
+    this.cartService.count++;
+    this.cartService.productSum += product.price;
   }
 }
