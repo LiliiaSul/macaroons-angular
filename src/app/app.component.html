@@ -60,8 +60,7 @@
       <h2 class="advantages-title">Мы печём для вас вкуснейшие макаруны уже более 10 лет</h2>
       <div class="advantages-description">
         Все пироженки мы готовим только из натуральных и качественных продуктов, без консервантов,
-        ароматизаторов,
-        красителей. Используем в приготовлении сливочное масло 82,5%, без дрожжей, маргарина, разрыхлителей и
+        ароматизаторов, красителей. Используем в приготовлении сливочное масло 82,5%, без дрожжей, маргарина, разрыхлителей и
         улучшителей муки.
       </div>
       <div class="advantages-image">
@@ -80,17 +79,7 @@
       Выберите свой макарун
     </h2>
     <div class="products-items">
-      <div class="product" *ngFor="let product of products">
-        <div class="product-image">
-          <img src="assets/images/{{product.image}}" alt="Macaroon">
-        </div>
-        <div class="product-text">{{product.title}}</div>
-        <div class="product-piece">{{product.piece}}</div>
-        <div class="product-price">{{product.price}}</div>
-        <div class="product-action">
-          <button class="btn product-btn" (click)="addToCart(product, orderElement)">Заказать</button>
-        </div>
-      </div>
+      <product *ngFor="let product of products" [product]="product" (addToCartEvent)="addToCart($event, orderElement)"></product>
     </div>
   </div>
 </section>

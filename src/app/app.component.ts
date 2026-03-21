@@ -19,7 +19,7 @@ export class AppComponent implements OnInit{
     {
       number: '',
       title: 'Лучшие продукты',
-      description: ' Мы честно готовим макаруны только из натуральных и качественных продуктов. Мы не используем консерванты,ароматизаторы и красители.'
+      description: 'Мы честно готовим макаруны только из натуральных и качественных продуктов. Мы не используем консерванты,ароматизаторы и красители.'
     },
     {
       number: '',
@@ -63,5 +63,6 @@ export class AppComponent implements OnInit{
     this.formValues.productTitle = product.title.toUpperCase();
     this.cartService.count++;
     this.cartService.productSum += product.price;
+    alert(`${product.title.toUpperCase()} добавлен в корзину!`);
   }
 }
