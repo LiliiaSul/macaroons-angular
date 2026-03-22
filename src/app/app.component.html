@@ -29,7 +29,7 @@
         <li><a href="#order">Оформить заказ</a></li>
       </ul>
     </nav>
-    <div class="phone header-phone">{{phone}}</div>
+    <div class="phone header-phone">{{phone | phoneFormat}}</div>
     <div class="burger" id="burger">
       <img src="assets/images/menu%20icons.png" alt="menu">
     </div>
@@ -130,7 +130,7 @@
         Мы в Instagram
       </div>
     </div>
-    <div class="phone">{{phone}}</div>
+    <div class="phone">{{phone | phoneFormat}}</div>
   </div>
 
   <div class="gift" *ngIf="showPresent">

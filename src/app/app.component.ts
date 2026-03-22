@@ -45,7 +45,7 @@ export class AppComponent implements OnInit{
   }
 
   public showPresent: boolean = true;
-  public phone: string = '+375 (29) 368-98-68';
+  public phone: string = '375293689868';
   public instagramLink: string = 'https://www.instagram.com/';
 
   public formValues: FormValuesType = {

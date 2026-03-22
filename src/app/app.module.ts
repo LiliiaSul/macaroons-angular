@@ -5,6 +5,8 @@ import {FormsModule} from "@angular/forms";
 import { AdvantageComponent } from './components/advantage/advantage.component';
 import { ProductComponent } from './components/product/product.component';
 import { BtnBackgroundDirective } from './directives/btn-background.directive';
+import { CutTextPipe } from './pipes/cut-text.pipe';
+import { PhoneFormatPipe } from './pipes/phone-format.pipe';
 
 @NgModule({
   declarations: [
@@ -12,6 +14,8 @@ import { BtnBackgroundDirective } from './directives/btn-background.directive';
     AdvantageComponent,
     ProductComponent,
     BtnBackgroundDirective,
+    CutTextPipe,
+    PhoneFormatPipe,
   ],
     imports: [
         BrowserModule,
