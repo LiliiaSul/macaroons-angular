@@ -4,7 +4,7 @@
   </div>
   <div class="product-text">{{product.title}}</div>
   <div class="product-piece">{{product.piece}}</div>
-  <div class="product-price">{{product.price}}</div>
+  <div class="product-price">{{ product.price | currency:'RUB':'руб.':'1.2-2':'ru-RU' }}</div>
   <div class="product-action">
     <button btnBackground class="btn product-btn" (click)="addProductToCart()">Заказать</button>
   </div>

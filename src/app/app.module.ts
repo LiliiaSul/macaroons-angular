@@ -11,7 +11,7 @@ import { BtnBackgroundDirective } from './directives/btn-background.directive';
     AppComponent,
     AdvantageComponent,
     ProductComponent,
-    BtnBackgroundDirective
+    BtnBackgroundDirective,
   ],
     imports: [
         BrowserModule,
