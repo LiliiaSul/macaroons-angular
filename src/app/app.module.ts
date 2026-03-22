@@ -4,12 +4,14 @@ import { AppComponent } from './app.component';
 import {FormsModule} from "@angular/forms";
 import { AdvantageComponent } from './components/advantage/advantage.component';
 import { ProductComponent } from './components/product/product.component';
+import { BtnBackgroundDirective } from './directives/btn-background.directive';
 
 @NgModule({
   declarations: [
     AppComponent,
     AdvantageComponent,
-    ProductComponent
+    ProductComponent,
+    BtnBackgroundDirective
   ],
     imports: [
         BrowserModule,
