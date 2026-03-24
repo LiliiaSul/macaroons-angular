@@ -1,24 +1,30 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ProductType} from "./types/product.type";
 import {FormValuesType} from "./types/formValues.type";
 import {AdvantagesType} from "./types/advantages.type";
+import {ProductService} from "./services/product.service";
+import {CartService} from "./services/cart.service";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
+  providers: [ProductService]
 })
-export class AppComponent {
+export class AppComponent implements OnInit{
+  constructor(private productService: ProductService, public cartService: CartService) {
+  }
+
   public advantages: AdvantagesType[] = [
     {
       number: '',
       title: 'Лучшие продукты',
-      description: ' Мы честно готовим макаруны только из натуральных и качественных продуктов. Мы не используем консерванты,ароматизаторы и красители.'
+      description: 'Мы честно готовим макаруны только из натуральных и качественных продуктов. Мы не используем консерванты,ароматизаторы и красители.'
     },
     {
       number: '',
       title: 'Много вкусов',
-      description: 'Наша задача – предоставить вам широкое разнобразие вкусов. Вы удивитесь, но у нас более 70 вкусов пироженок.'
+      description: 'Наша задача – предоставить вам широкое разнообразие вкусов. Вы удивитесь, но у нас более 70 вкусов пироженок.'
     },
     {
       number: '',
@@ -32,35 +38,14 @@ export class AppComponent {
     }
   ];
 
-  public products: ProductType[] = [
-    {
-      image: 'image1.png',
-      title: 'Макарун с малиной',
-      piece: '1 шт.',
-      price: '1,70 руб.'
-    },
-    {
-      image: 'image2.png',
-      title: 'Макарун с манго',
-      piece: '1 шт.',
-      price: '1,70 руб.'
-    },
-    {
-      image: 'image3.png',
-      title: 'Пирог с ванилью',
-      piece: '1 шт.',
-      price: '1,70 руб.'
-    },
-    {
-      image: 'image4.png',
-      title: 'Пирог с фисташками',
-      piece: '1 шт.',
-      price: '1,70 руб.'
-    }
-  ];
+  public products: ProductType[] = [];
+
+  ngOnInit() {
+    this.products = this.productService.getProducts();
+  }
 
   public showPresent: boolean = true;
-  public phone: string = '+375 (29) 368-98-68';
+  public phone: string = '375293689868';
   public instagramLink: string = 'https://www.instagram.com/';
 
   public formValues: FormValuesType = {
@@ -76,5 +61,8 @@ export class AppComponent {
   public addToCart(product: ProductType, target: HTMLElement): void {
     this.scrollTo(target);
     this.formValues.productTitle = product.title.toUpperCase();
+    this.cartService.count++;
+    this.cartService.productSum += product.price;
+    alert(`${product.title.toUpperCase()} добавлен в корзину!`);
   }
 }

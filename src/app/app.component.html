@@ -29,7 +29,7 @@
         <li><a href="#order">Оформить заказ</a></li>
       </ul>
     </nav>
-    <div class="phone header-phone">{{phone}}</div>
+    <div class="phone header-phone">{{phone | phoneFormat}}</div>
     <div class="burger" id="burger">
       <img src="assets/images/menu%20icons.png" alt="menu">
     </div>
@@ -45,7 +45,7 @@
         домашними пироженками Macaroon!
       </div>
       <div class="main-action">
-        <button class="btn main-btn" (click)="scrollTo(macaroons)">Выбрать макарун</button>
+        <button btnBackground class="btn main-btn" (click)="scrollTo(macaroons)">Выбрать макарун</button>
       </div>
     </div>
     <div class="main-image">
@@ -60,8 +60,7 @@
       <h2 class="advantages-title">Мы печём для вас вкуснейшие макаруны уже более 10 лет</h2>
       <div class="advantages-description">
         Все пироженки мы готовим только из натуральных и качественных продуктов, без консервантов,
-        ароматизаторов,
-        красителей. Используем в приготовлении сливочное масло 82,5%, без дрожжей, маргарина, разрыхлителей и
+        ароматизаторов, красителей. Используем в приготовлении сливочное масло 82,5%, без дрожжей, маргарина, разрыхлителей и
         улучшителей муки.
       </div>
       <div class="advantages-image">
@@ -69,11 +68,7 @@
       </div>
     </div>
     <div class="advantage-items">
-      <div class="advantage" *ngFor="let advantage of advantages; let i = index;">
-        <div class="advantage-number"><span>{{i + 1}}</span></div>
-        <div class="advantage-title">{{advantage.title}}</div>
-        <div class="advantage-description">{{advantage.description}}</div>
-      </div>
+      <advantage *ngFor="let advantage of advantages; let i = index;" [advantage]="advantage" [index]="i"></advantage>
     </div>
   </div>
 </section>
@@ -84,17 +79,7 @@
       Выберите свой макарун
     </h2>
     <div class="products-items">
-      <div class="product" *ngFor="let product of products">
-        <div class="product-image">
-          <img src="assets/images/{{product.image}}" alt="Macaroon">
-        </div>
-        <div class="product-text">{{product.title}}</div>
-        <div class="product-piece">{{product.piece}}</div>
-        <div class="product-price">{{product.price}}</div>
-        <div class="product-action">
-          <button class="btn product-btn" (click)="addToCart(product, orderElement)">Заказать</button>
-        </div>
-      </div>
+      <product *ngFor="let product of products" [product]="product" (addToCartEvent)="addToCart($event, orderElement)"></product>
     </div>
   </div>
 </section>
@@ -116,7 +101,7 @@
       <div class="order-info">Заполните данные для заказа</div>
       <input class="order-input" type="text" placeholder="Ваше имя" [(ngModel)]="formValues.name">
       <input class="order-input" type="text" placeholder="+375 (__) ___ - __ - __" [(ngModel)]="formValues.phone">
-      <button class="btn order-btn">Оформить заказ</button>
+      <button btnBackground class="btn order-btn">Оформить заказ</button>
     </div>
     <div class="strawberry-left">
       <img src="assets/images/strawberry-1.png" alt="srtrawberry">
@@ -145,13 +130,14 @@
         Мы в Instagram
       </div>
     </div>
-    <div class="phone">{{phone}}</div>
+    <div class="phone">{{phone | phoneFormat}}</div>
   </div>
 
   <div class="gift" *ngIf="showPresent">
-    <div class="gift-text">Оформите заказ<br>и получите подарок!</div>
+    <div class="gift-text">{{cartService.productSum | currency:'RUB':'руб.':'1.2-2':'ru-RU'}}</div>
     <div class="gift-image">
-      <img src="assets/images/present.png" alt="present">
+      <img src="assets/images/cart.png" alt="present">
+      <div class="product-count">{{cartService.count}}</div>
     </div>
   </div>
 
